@@ -22,9 +22,11 @@ npm run preview
 
 ## Contact form
 
-Without EmailJS configuration, the form validates input and offers a clearly labelled email draft. It does not claim that a message was sent.
+The current contact section provides a direct email link and a copy-address button. The optional EmailJS endpoint remains available in the source, but the contact form is not displayed in the current layout.
 
-For direct delivery, create an EmailJS service and template addressed to `s.vishnuprasath75@gmail.com`. Use `from_name`, `reply_to`, `subject`, and `message` in the template. Copy `.env.example` to `.env.local` and set the service ID, template ID, public key, and private key. Restart the server after changing the values. The browser calls the server-side `/api/contact` endpoint and never receives the private key. The form reports success only after EmailJS accepts the request.
+The visible email link opens the visitor's email application.
+
+To enable the optional endpoint for a future form, create an EmailJS service and template addressed to `s.vishnuprasath75@gmail.com`. Use `from_name`, `reply_to`, `subject`, and `message` in the template. Copy `.env.example` to `.env.local` and set the service ID, template ID, public key, and private key. Restart the server after changing the values. The server-side `/api/contact` endpoint returns success only after EmailJS accepts the request.
 
 The endpoint validates submissions, checks a honeypot field, and limits repeated requests per running instance. Instance memory is not shared across serverless instances, so the limit is best-effort. Use the email provider's usage limits for additional protection.
 
